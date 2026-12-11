@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>Voice Studio — Personal Voice Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">◖</span><span>voice<span class="brand-light">studio</span></span></a>
+      <div class="top-meta"><span class="local-dot"></span> LOCAL PROCESSING <span class="meta-divider">/</span> NO ACCOUNT</div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR SOUND, REFINED</div>
+        <h1>Make your voice<br><span>sound like you.</span></h1>
+        <p class="hero-copy">A focused voice workspace for cleaner vocals, Nightcore-style speed and pitch, and effortless exports.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-head"><div><span class="step">01</span><h2>Audio source</h2></div><span class="subtle">MP3 · WAV · M4A</span></div>
+        <label class="upload-zone" id="dropZone" for="fileInput">
+          <input id="fileInput" type="file" accept="audio/mpeg,audio/wav,audio/mp4,audio/x-m4a,.mp3,.wav,.m4a" />
+          <span class="upload-icon">↑</span>
+          <strong id="uploadTitle">Drop your voice file here</strong>
+          <span id="uploadHint">or <u>browse files</u> from your device</span>
+          <span class="file-limit">AUDIO FILES ONLY · PROCESSED IN YOUR BROWSER</span>
+        </label>
+        <div class="file-info hidden" id="fileInfo"><div class="file-type">♫</div><div class="file-details"><strong id="fileName">audio.mp3</strong><span id="fileMeta">00:00 · 0 MB</span></div><button class="icon-btn" id="removeFile" aria-label="Remove file">×</button></div>
+      </section>
+
+      <section class="workspace editor hidden" id="editor">
+        <div class="section-head"><div><span class="step">02</span><h2>Shape your sound</h2></div><span class="subtle">3 TOOLS · YOUR CONTROL</span></div>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <div class="tool-title"><span class="tool-icon purple">↗</span><div><h3>Nightcore / Speed</h3><p>Set speed and pitch independently in preview.</p></div></div>
+            <div class="control-block"><div class="range-label"><label for="speed">Playback speed</label><output id="speedVal">1.00×</output></div><input id="speed" type="range" min="0.70" max="1.60" step="0.01" value="1"></div>
+            <div class="control-block"><div class="range-label"><label for="pitch">Pitch</label><output id="pitchVal">0 st</output></div><input id="pitch" type="range" min="-12" max="12" step="1" value="0"></div>
+            <div class="preset-row"><button class="preset" data-speed="1.15" data-pitch="3">Nightcore</button><button class="preset" data-speed="0.90" data-pitch="-2">Slower</button><button class="preset" data-speed="1" data-pitch="0">Reset</button></div>
+          </article>
+          <article class="tool-card">
+            <div class="tool-title"><span class="tool-icon blue">⌁</span><div><h3>Noise cancellation</h3><p>Reduce steady hiss, hum, wind-like rumble and room noise.</p></div></div>
+            <div class="toggle-row"><div><strong>Smart noise reduction</strong><span>Gentle voice-preserving filter</span></div><label class="switch"><input id="denoise" type="checkbox" checked><span></span></label></div>
+            <div class="control-block"><div class="range-label"><label for="noiseAmount">Reduction strength</label><output id="noiseVal">60%</output></div><input id="noiseAmount" type="range" min="0" max="100" value="60"></div>
+            <div class="note">Best for consistent background noise. Severe or changing noise may need a dedicated neural denoiser.</div>
+          </article>
+          <article class="tool-card">
+            <div class="tool-title"><span class="tool-icon green">✧</span><div><h3>Vocal enhancement</h3><p>Bring forward clarity, body and a more even vocal tone.</p></div></div>
+            <div class="toggle-row"><div><strong>Auto vocal polish</strong><span>EQ, compression and presence</span></div><label class="switch"><input id="enhance" type="checkbox" checked><span></span></label></div>
+            <div class="control-block"><div class="range-label"><label for="polish">Enhancement amount</label><output id="polishVal">55%</output></div><input id="polish" type="range" min="0" max="100" value="55"></div>
+            <div class="note">A transparent vocal chain; it does not force notes or change the singer's identity.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace hidden" id="previewSection">
+        <div class="section-head"><div><span class="step">03</span><h2>Preview & compare</h2></div><span class="subtle" id="durationLabel">00:00</span></div>
+        <div class="player-card">
+          <div class="wave-head"><div class="wave-label"><span class="wave-dot original"></span> ORIGINAL</div><div class="wave-label"><span class="wave-dot processed"></span> PROCESSED PREVIEW</div></div>
+          <canvas id="waveform" height="108"></canvas>
+          <div class="player-controls">
+            <button class="play-btn" id="playBtn" aria-label="Play">▶</button>
+            <div class="timeline"><div class="time-row"><span id="currentTime">00:00</span><span id="totalTime">00:00</span></div><input id="seek" type="range" min="0" max="1000" value="0"></div>
+            <div class="playback-mode"><button class="mode active" data-mode="processed">After</button><button class="mode" data-mode="original">Before</button></div>
+          </div>
+          <div class="player-foot"><span id="playStatus">Ready to preview</span><span class="quality-tag">STEREO PREVIEW</span></div>
+        </div>
+        <div class="export-row">
+          <div><h3>Export your voice</h3><p>Download a processed MP3 file.</p></div>
+          <div class="export-actions"><select id="bitrate" aria-label="MP3 bitrate"><option value="192">192 Kbps</option><option value="320" selected>320 Kbps</option></select><button id="exportBtn" class="export-btn">↓ <span>Export MP3</span></button></div>
+        </div>
+        <p class="privacy-line">⌑ Your audio stays on this device. No upload, account or subscription.</p>
+      </section>
+    </main>
+    <footer><span>VOICE STUDIO</span><span>PERSONAL AUDIO WORKSPACE</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
